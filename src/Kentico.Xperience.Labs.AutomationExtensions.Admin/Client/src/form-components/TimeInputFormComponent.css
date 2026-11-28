@@ -27,7 +27,11 @@
 }
 
 .automation-extensions-time-input[data-focus-visible] {
-  box-shadow: var(--focus-default, 0 0 0 1px var(--color-focus-light, var(--palette-white)), 0 0 0 3px var(--color-focus));
+  box-shadow: var(
+    --focus-default,
+    0 0 0 1px var(--color-focus-light, var(--palette-white)),
+    0 0 0 3px var(--color-focus)
+  );
 }
 
 .automation-extensions-time-input[data-invalid] {
@@ -40,7 +44,11 @@
 }
 
 .automation-extensions-time-input[data-invalid][data-focus-visible] {
-  box-shadow: var(--focus-alert, 0 0 0 1px var(--color-focus-light, var(--palette-white)), 0 0 0 3px var(--color-alert-focus, var(--color-border-alert)));
+  box-shadow: var(
+    --focus-alert,
+    0 0 0 1px var(--color-focus-light, var(--palette-white)),
+    0 0 0 3px var(--color-alert-focus, var(--color-border-alert))
+  );
 }
 
 .automation-extensions-time-input[data-disabled] {
@@ -95,7 +103,11 @@
 }
 
 .automation-extensions-time-button[data-focus-visible] {
-  box-shadow: var(--focus-default, 0 0 0 1px var(--color-focus-light, var(--palette-white)), 0 0 0 3px var(--color-focus));
+  box-shadow: var(
+    --focus-default,
+    0 0 0 1px var(--color-focus-light, var(--palette-white)),
+    0 0 0 3px var(--color-focus)
+  );
 }
 
 .automation-extensions-time-popover {
@@ -134,5 +146,9 @@
 }
 
 .automation-extensions-time-option[data-focus-visible] {
-  box-shadow: var(--focus-default, 0 0 0 1px var(--color-focus-light, var(--palette-white)), 0 0 0 3px var(--color-focus));
+  box-shadow: var(
+    --focus-default,
+    0 0 0 1px var(--color-focus-light, var(--palette-white)),
+    0 0 0 3px var(--color-focus)
+  );
 }

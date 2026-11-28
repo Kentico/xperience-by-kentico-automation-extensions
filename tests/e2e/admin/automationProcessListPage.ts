@@ -17,13 +17,19 @@ export class AutomationProcessListPage {
 
   async goto(): Promise<void> {
     await this.page.goto(`${adminBaseUrl}/${automationListPath}`);
-    await expect(this.page.getByTestId("button-create")).toBeVisible({ timeout: 30_000 });
+    await expect(this.page.getByTestId("button-create")).toBeVisible({
+      timeout: 30_000,
+    });
   }
 
   // Link of the process row whose name is exactly `name` (the link wraps the whole row)
   processLink(name: string): Locator {
     return this.rows
-      .filter({ has: this.page.getByTestId("table-cell-WorkflowDisplayName").getByText(name, { exact: true }) })
+      .filter({
+        has: this.page
+          .getByTestId("table-cell-WorkflowDisplayName")
+          .getByText(name, { exact: true }),
+      })
       .locator(`a[href*="/admin/${automationListPath}/"]`);
   }
 
@@ -61,7 +67,10 @@ export class AutomationProcessListPage {
     await this.page.getByTestId("WorkflowDisplayName").fill(name);
     await this.page.getByTestId("submit-form-button").click();
 
-    await expect(this.page).toHaveURL(new RegExp(`/admin/${automationListPath}/\\d+/`, "i"), { timeout: 30_000 });
+    await expect(this.page).toHaveURL(
+      new RegExp(`/admin/${automationListPath}/\\d+/`, "i"),
+      { timeout: 30_000 },
+    );
   }
 
   async openProcess(name: string): Promise<void> {
@@ -69,7 +78,10 @@ export class AutomationProcessListPage {
     await this.search(name);
 
     const link = this.processLink(name).first();
-    await expect(link, `Automation process '${name}' not found; admin/automation.setup.ts creates it.`).toBeVisible({
+    await expect(
+      link,
+      `Automation process '${name}' not found; admin/automation.setup.ts creates it.`,
+    ).toBeVisible({
       timeout: 30_000,
     });
     await link.click();

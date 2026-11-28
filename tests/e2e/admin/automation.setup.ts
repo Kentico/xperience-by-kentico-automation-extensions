@@ -1,5 +1,8 @@
 import { test } from "@playwright/test";
-import { AutomationProcessListPage, e2eProcessName } from "./automationProcessListPage";
+import {
+  AutomationProcessListPage,
+  e2eProcessName,
+} from "./automationProcessListPage";
 
 // Runs once (the `admin-data` project) after sign-in and before `admin-tests`: the Step
 // registry tab lives under an automation process, and a new database (CI) has none.

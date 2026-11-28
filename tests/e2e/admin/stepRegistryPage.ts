@@ -1,5 +1,8 @@
 import { expect, type Locator, type Page } from "@playwright/test";
-import { AutomationProcessListPage, e2eProcessName } from "./automationProcessListPage";
+import {
+  AutomationProcessListPage,
+  e2eProcessName,
+} from "./automationProcessListPage";
 
 // The Step registry tab registered by src/Kentico.Xperience.Labs.AutomationExtensions.Admin:
 // Admin/StepRegistryPage.cs ([assembly: UIPage] under AutomationProcessEditSection, slug
@@ -9,7 +12,13 @@ const automationListPath = "automation/list";
 const tabSlug = "step-registry";
 const tabCaption = "Step registry";
 
-export const columnCaptions = ["Name", "Kind", "Identifier", "Status", "Description"];
+export const columnCaptions = [
+  "Name",
+  "Kind",
+  "Identifier",
+  "Status",
+  "Description",
+];
 
 export class StepRegistryPage {
   constructor(private readonly page: Page) {}
@@ -27,25 +36,37 @@ export class StepRegistryPage {
   async gotoViaNavigation(): Promise<void> {
     await new AutomationProcessListPage(this.page).openProcess(e2eProcessName);
 
-    await this.page.locator(`a[href$="/${tabSlug}"]`).filter({ hasText: tabCaption }).first().click();
+    await this.page
+      .locator(`a[href$="/${tabSlug}"]`)
+      .filter({ hasText: tabCaption })
+      .first()
+      .click();
 
-    await expect(this.page).toHaveURL(new RegExp(`/admin/${automationListPath}/\\d+/${tabSlug}$`, "i"));
+    await expect(this.page).toHaveURL(
+      new RegExp(`/admin/${automationListPath}/\\d+/${tabSlug}$`, "i"),
+    );
     await this.expectLoaded();
   }
 
   async expectLoaded(): Promise<void> {
-    await expect(this.page.getByRole("columnheader").first()).toBeVisible({ timeout: 30_000 });
+    await expect(this.page.getByRole("columnheader").first()).toBeVisible({
+      timeout: 30_000,
+    });
     await expect(this.rows.first()).toBeVisible();
   }
 
   async columnHeaders(): Promise<string[]> {
-    return (await this.page.getByRole("columnheader").allInnerTexts()).map((text) => text.trim());
+    return (await this.page.getByRole("columnheader").allInnerTexts()).map(
+      (text) => text.trim(),
+    );
   }
 
   // The row whose Identifier cell is exactly `identifier`
   row(identifier: string): Locator {
     return this.rows.filter({
-      has: this.page.getByTestId("table-cell-Identifier").getByText(identifier, { exact: true }),
+      has: this.page
+        .getByTestId("table-cell-Identifier")
+        .getByText(identifier, { exact: true }),
     });
   }
 
@@ -64,6 +85,8 @@ export class StepRegistryPage {
   }
 
   async identifiers(): Promise<string[]> {
-    return (await this.rows.getByTestId("table-cell-Identifier").allInnerTexts()).map((text) => text.trim());
+    return (
+      await this.rows.getByTestId("table-cell-Identifier").allInnerTexts()
+    ).map((text) => text.trim());
   }
 }

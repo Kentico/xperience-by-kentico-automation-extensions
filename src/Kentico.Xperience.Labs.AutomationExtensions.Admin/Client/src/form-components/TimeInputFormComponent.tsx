@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from "react";
+import React, { useMemo, useState } from "react";
 import type { FormComponentProps } from "@kentico/xperience-admin-base";
 import { useGlobalization } from "@kentico/xperience-admin-base";
 import {
@@ -26,6 +26,12 @@ import {
 } from "react-aria-components";
 import "./TimeInputFormComponent.css";
 
+// FormComponentProps.editMode uses admin-base's FormEditMode, which the package does not export.
+// Its values match admin-components' FormEditMode, which FormItemWrapper takes.
+const toEditMode = (editMode: FormComponentProps<string>["editMode"]) =>
+  // typescript-eslint sees no type change, yet without it the enum comparisons and FormItemWrapper fail
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
+  editMode as unknown as FormEditMode | undefined;
 export const TimeInputFormComponent = (props: FormComponentProps<string>) => {
   const { uiLocale } = useGlobalization();
 
@@ -37,10 +43,14 @@ export const TimeInputFormComponent = (props: FormComponentProps<string>) => {
 };
 
 const TimeInput = (props: FormComponentProps<string>) => {
-  const triggerRef = useRef<HTMLDivElement>(null);
+  // The field element anchors the popover and hosts its portal, so the list stays inside the
+  // administration's dialogs and side panels. State, not a ref: render reads it.
+  const [field, setField] = useState<HTMLDivElement | null>(null);
+  const triggerRef = useMemo(() => ({ current: field }), [field]);
   const inputId = `time-input-${props.name}`;
-  const disabled = props.editMode === FormEditMode.Disabled;
-  const readOnly = props.editMode === FormEditMode.ReadOnly;
+  const editMode = toEditMode(props.editMode);
+  const disabled = editMode === FormEditMode.Disabled;
+  const readOnly = editMode === FormEditMode.ReadOnly;
   const value = useMemo(() => {
     if (!props.value || !/^([01]\d|2[0-3]):[0-5]\d$/.test(props.value)) {
       return null;
@@ -76,7 +86,7 @@ const TimeInput = (props: FormComponentProps<string>) => {
       id={inputId}
       label={props.label}
       markAsRequired={props.required}
-      editMode={props.editMode}
+      editMode={editMode}
       labelIcon={props.tooltip ? "xp-i-circle" : undefined}
       labelIconTooltip={props.tooltip}
       invalid={props.invalid}
@@ -89,17 +99,19 @@ const TimeInput = (props: FormComponentProps<string>) => {
         <Select
           className="automation-extensions-time-select"
           aria-label={props.label}
-          selectedKey={value?.toString().slice(0, 5) ?? null}
-          onSelectionChange={(key) => props.onChange?.(key?.toString() ?? "")}
+          value={value?.toString().slice(0, 5) ?? null}
+          onChange={(key) => props.onChange?.(key?.toString() ?? "")}
           isDisabled={disabled}
         >
           <TimeField
-            ref={triggerRef}
+            ref={setField}
             id={inputId}
             aria-label={props.label}
             name={props.name}
             value={value}
-            onChange={(time) => props.onChange?.(time?.toString().slice(0, 5) ?? "")}
+            onChange={(time) =>
+              props.onChange?.(time?.toString().slice(0, 5) ?? "")
+            }
             isDisabled={disabled}
             isRequired={props.required}
             isInvalid={props.invalid}
@@ -126,7 +138,9 @@ const TimeInput = (props: FormComponentProps<string>) => {
           </TimeField>
           <Popover
             triggerRef={triggerRef}
-            UNSTABLE_portalContainer={triggerRef.current ?? undefined}
+            // UNSAFE_PortalProvider, the replacement, is not exported by react-aria-components
+            // eslint-disable-next-line @typescript-eslint/no-deprecated
+            UNSTABLE_portalContainer={field ?? undefined}
             className="automation-extensions-time-popover"
             placement="bottom start"
           >

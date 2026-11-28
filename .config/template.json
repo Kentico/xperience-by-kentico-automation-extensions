@@ -1,0 +1,16 @@
+{
+  "template": "Kentico/repo-template-xperience",
+  "version": null,
+  "commit": null,
+  "setup": {
+    "family": "Labs",
+    "name": "AutomationExtensions",
+    "displayName": "Automation Extensions",
+    "example": false,
+    "noAdmin": false,
+    "gitHubOrg": "Kentico",
+    "repoSlug": "xperience-by-kentico-automation-extensions",
+    "author": null
+  },
+  "skipped": []
+}
