@@ -3,7 +3,7 @@
 Single source for current state. Update after every slice (and when a check or decision closes).
 Design, research, decisions with reasons, and the slice log: `PLAN.md`. Per-slice scope: `implementation-spec-*.md`.
 
-Last updated: 2026-10-21. Xperience: version in `Directory.Packages.props` (31.9.3). Unit tests: 1505 passed (Admin 1438, Commerce 67).
+Last updated: 2026-11-28. Xperience: library minimum in `Directory.Packages.props` and DancingGoat in `examples/Directory.Packages.props` (both 31.11.0). Unit tests: 1505 passed (Admin 1438, Commerce 67).
 
 ## Components
 
