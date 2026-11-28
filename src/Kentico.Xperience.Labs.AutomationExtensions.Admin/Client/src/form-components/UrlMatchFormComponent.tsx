@@ -13,6 +13,12 @@ import {
 } from "@kentico/xperience-admin-components";
 import "./UrlMatchFormComponent.css";
 
+// FormComponentProps.editMode uses admin-base's FormEditMode, which the package does not export.
+// Its values match admin-components' FormEditMode, which FormItemWrapper takes.
+const toEditMode = (editMode: FormComponentProps<string>["editMode"]) =>
+  // typescript-eslint sees no type change, yet without it the enum comparisons and FormItemWrapper fail
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
+  editMode as unknown as FormEditMode | undefined;
 interface Option {
   readonly value: string;
   readonly text: string;
@@ -27,9 +33,10 @@ interface UrlMatchFormComponentProps extends FormComponentProps<string> {
   readonly maxRules: number;
   readonly maxValueLength: number;
   readonly maxParameterLength: number;
-  readonly parts: Option[];
-  readonly operators: OperatorOption[];
-  readonly texts: Record<string, string>;
+  // Optional: the server sends them, but a missing one must not break the form
+  readonly parts?: Option[];
+  readonly operators?: OperatorOption[];
+  readonly texts?: Partial<Record<string, string>>;
 }
 
 interface Rule {
@@ -71,17 +78,19 @@ const parseRules = (value: string | undefined): Rule[] => {
   }
 
   try {
-    const parsed = JSON.parse(value);
+    const parsed = JSON.parse(value) as { rules?: unknown } | null;
     if (!Array.isArray(parsed?.rules)) {
       return [];
     }
 
-    return parsed.rules.map((rule: Partial<Record<keyof Rule, unknown>>) => ({
-      part: typeof rule.part === "string" ? rule.part : "",
-      operator: typeof rule.operator === "string" ? rule.operator : "",
-      value: typeof rule.value === "string" ? rule.value : "",
-      parameter: typeof rule.parameter === "string" ? rule.parameter : "",
-    }));
+    return (parsed.rules as Partial<Record<keyof Rule, unknown>>[]).map(
+      (rule) => ({
+        part: typeof rule.part === "string" ? rule.part : "",
+        operator: typeof rule.operator === "string" ? rule.operator : "",
+        value: typeof rule.value === "string" ? rule.value : "",
+        parameter: typeof rule.parameter === "string" ? rule.parameter : "",
+      }),
+    );
   } catch {
     return [];
   }
@@ -110,15 +119,17 @@ const requiresValue = (operators: OperatorOption[], operator: string) =>
 const operatorsFor = (operators: OperatorOption[], part: string) =>
   operators.filter((option) => option.parts.includes(part));
 
-const format = (text: string | undefined, value: number) => (text ?? "").replace("{0}", value.toString());
+const format = (text: string | undefined, value: number) =>
+  (text ?? "").replace("{0}", value.toString());
 
 export const UrlMatchFormComponent = (props: UrlMatchFormComponentProps) => {
   const { executeCommand } = useFormComponentCommandProvider();
   const texts = props.texts ?? {};
   const operators = props.operators ?? [];
   const parts = props.parts ?? [];
-  const disabled = props.editMode === FormEditMode.Disabled;
-  const readOnly = props.editMode === FormEditMode.ReadOnly;
+  const editMode = toEditMode(props.editMode);
+  const disabled = editMode === FormEditMode.Disabled;
+  const readOnly = editMode === FormEditMode.ReadOnly;
   const rules = useMemo(() => parseRules(props.value), [props.value]);
   const [testUrl, setTestUrl] = useState("");
   const [testResult, setTestResult] = useState<TestResult | null>(null);
@@ -130,7 +141,7 @@ export const UrlMatchFormComponent = (props: UrlMatchFormComponentProps) => {
     props.onChange?.(serializeRules(next, operators));
   };
 
-  const updateRule = (index: number, change: Partial<Rule>) =>
+  const updateRule = (index: number, change: Partial<Rule>) => {
     update(
       rules.map((rule, current) => {
         if (current !== index) {
@@ -147,20 +158,31 @@ export const UrlMatchFormComponent = (props: UrlMatchFormComponentProps) => {
         return next;
       }),
     );
+  };
 
-  const addRule = () =>
-    update([...rules, { part: "Path", operator: "StartsWith", value: "", parameter: "" }]);
+  const addRule = () => {
+    update([
+      ...rules,
+      { part: "Path", operator: "StartsWith", value: "", parameter: "" },
+    ]);
+  };
 
-  const removeRule = (index: number) => update(rules.filter((_, current) => current !== index));
+  const removeRule = (index: number) => {
+    update(rules.filter((_, current) => current !== index));
+  };
 
   const runTest = async () => {
     setTesting(true);
     setTestFailed(false);
     try {
-      const result = await executeCommand<TestResult, TestArguments>(props, TEST_URL_COMMAND, {
-        rules: serializeRules(rules, operators),
-        url: testUrl,
-      });
+      const result = await executeCommand<TestResult, TestArguments>(
+        props,
+        TEST_URL_COMMAND,
+        {
+          rules: serializeRules(rules, operators),
+          url: testUrl,
+        },
+      );
       setTestResult(result ?? null);
       setTestFailed(!result);
     } catch {
@@ -171,15 +193,17 @@ export const UrlMatchFormComponent = (props: UrlMatchFormComponentProps) => {
     }
   };
 
-  const partText = (value: string) => parts.find((option) => option.value === value)?.text ?? value;
-  const operatorText = (value: string) => operators.find((option) => option.value === value)?.text ?? value;
+  const partText = (value: string) =>
+    parts.find((option) => option.value === value)?.text ?? value;
+  const operatorText = (value: string) =>
+    operators.find((option) => option.value === value)?.text ?? value;
 
   return (
     <FormItemWrapper
       id={`url-match-${props.name}`}
       label={props.label}
       markAsRequired={props.required}
-      editMode={props.editMode}
+      editMode={editMode}
       labelIcon={props.tooltip ? "xp-i-circle" : undefined}
       labelIconTooltip={props.tooltip}
       invalid={props.invalid}
@@ -188,15 +212,24 @@ export const UrlMatchFormComponent = (props: UrlMatchFormComponentProps) => {
       explanationTextAsHtml={props.explanationTextAsHtml}
     >
       <div className="automation-extensions-url-match" data-testid={props.name}>
-        {rules.length === 0 && <div className="automation-extensions-url-match-empty">{texts.noRules}</div>}
+        {rules.length === 0 && (
+          <div className="automation-extensions-url-match-empty">
+            {texts.noRules}
+          </div>
+        )}
         {rules.map((rule, index) =>
           readOnly ? (
-            <div key={index} className="automation-extensions-url-match-summary">
+            <div
+              key={index}
+              className="automation-extensions-url-match-summary"
+            >
               {[
                 partText(rule.part),
                 rule.part === QUERY_PARAMETER ? rule.parameter : undefined,
                 operatorText(rule.operator),
-                requiresValue(operators, rule.operator) ? rule.value : undefined,
+                requiresValue(operators, rule.operator)
+                  ? rule.value
+                  : undefined,
               ]
                 .filter((item) => item !== undefined && item !== "")
                 .join(" ")}
@@ -204,7 +237,9 @@ export const UrlMatchFormComponent = (props: UrlMatchFormComponentProps) => {
           ) : (
             <div key={index} className="automation-extensions-url-match-rule">
               <div className="automation-extensions-url-match-rule-header">
-                <span className="automation-extensions-url-match-rule-title">{format(texts.rule, index + 1)}</span>
+                <span className="automation-extensions-url-match-rule-title">
+                  {format(texts.rule, index + 1)}
+                </span>
                 <Button
                   icon="xp-bin"
                   borderless
@@ -212,7 +247,9 @@ export const UrlMatchFormComponent = (props: UrlMatchFormComponentProps) => {
                   color={ButtonColor.Quinary}
                   title={texts.removeRule}
                   disabled={disabled}
-                  onClick={() => removeRule(index)}
+                  onClick={() => {
+                    removeRule(index);
+                  }}
                 />
               </div>
               <div className="automation-extensions-url-match-fields">
@@ -220,10 +257,16 @@ export const UrlMatchFormComponent = (props: UrlMatchFormComponentProps) => {
                   label={texts.part}
                   value={rule.part}
                   disabled={disabled}
-                  onChange={(value) => updateRule(index, { part: value ?? "" })}
+                  onChange={(value) => {
+                    updateRule(index, { part: value ?? "" });
+                  }}
                 >
                   {parts.map((option) => (
-                    <MenuItem key={option.value} value={option.value} primaryLabel={option.text} />
+                    <MenuItem
+                      key={option.value}
+                      value={option.value}
+                      primaryLabel={option.text}
+                    />
                   ))}
                 </Select>
                 {rule.part === QUERY_PARAMETER && (
@@ -231,17 +274,30 @@ export const UrlMatchFormComponent = (props: UrlMatchFormComponentProps) => {
                     label={texts.parameter}
                     value={rule.parameter}
                     disabled={disabled}
-                    onChange={(event) => updateRule(index, { parameter: event.target.value.slice(0, props.maxParameterLength) })}
+                    onChange={(event) => {
+                      updateRule(index, {
+                        parameter: event.target.value.slice(
+                          0,
+                          props.maxParameterLength,
+                        ),
+                      });
+                    }}
                   />
                 )}
                 <Select
                   label={texts.operator}
                   value={rule.operator}
                   disabled={disabled}
-                  onChange={(value) => updateRule(index, { operator: value ?? "" })}
+                  onChange={(value) => {
+                    updateRule(index, { operator: value ?? "" });
+                  }}
                 >
                   {operatorsFor(operators, rule.part).map((option) => (
-                    <MenuItem key={option.value} value={option.value} primaryLabel={option.text} />
+                    <MenuItem
+                      key={option.value}
+                      value={option.value}
+                      primaryLabel={option.text}
+                    />
                   ))}
                 </Select>
                 {requiresValue(operators, rule.operator) && (
@@ -249,8 +305,17 @@ export const UrlMatchFormComponent = (props: UrlMatchFormComponentProps) => {
                     label={texts.value}
                     value={rule.value}
                     disabled={disabled}
-                    explanationText={rule.operator === MATCHES ? texts.valuePattern : undefined}
-                    onChange={(event) => updateRule(index, { value: event.target.value.slice(0, props.maxValueLength) })}
+                    explanationText={
+                      rule.operator === MATCHES ? texts.valuePattern : undefined
+                    }
+                    onChange={(event) => {
+                      updateRule(index, {
+                        value: event.target.value.slice(
+                          0,
+                          props.maxValueLength,
+                        ),
+                      });
+                    }}
                   />
                 )}
               </div>
@@ -280,6 +345,8 @@ export const UrlMatchFormComponent = (props: UrlMatchFormComponentProps) => {
                   setTestUrl(event.target.value);
                   setTestResult(null);
                 }}
+                // admin-components' Input exposes no onKeyDown
+                // eslint-disable-next-line @typescript-eslint/no-deprecated
                 onKeyPress={(event: React.KeyboardEvent<HTMLInputElement>) => {
                   if (event.key === "Enter") {
                     event.preventDefault();
@@ -296,8 +363,14 @@ export const UrlMatchFormComponent = (props: UrlMatchFormComponentProps) => {
                 onClick={() => void runTest()}
               />
             </div>
-            {testFailed && <div className="automation-extensions-url-match-result-no">{texts.testFailed}</div>}
-            {testResult && <TestResultView result={testResult} rules={rules} texts={texts} />}
+            {testFailed && (
+              <div className="automation-extensions-url-match-result-no">
+                {texts.testFailed}
+              </div>
+            )}
+            {testResult && (
+              <TestResultView result={testResult} rules={rules} texts={texts} />
+            )}
           </div>
         )}
       </div>
@@ -312,36 +385,56 @@ const TestResultView = ({
 }: {
   readonly result: TestResult;
   readonly rules: Rule[];
-  readonly texts: Record<string, string>;
+  readonly texts: Partial<Record<string, string>>;
 }) => {
   if (!result.isValid) {
-    return <div className="automation-extensions-url-match-result-no">{result.errorMessage}</div>;
+    return (
+      <div className="automation-extensions-url-match-result-no">
+        {result.errorMessage}
+      </div>
+    );
   }
 
-  const summary = rules.length === 0 ? texts.testNoRules : result.isMatch ? texts.testMatch : texts.testNoMatch;
+  const summary =
+    rules.length === 0
+      ? texts.testNoRules
+      : result.isMatch
+        ? texts.testMatch
+        : texts.testNoMatch;
   const none = texts.testNone;
 
   return (
     <div className="automation-extensions-url-match-result">
-      <div className={result.isMatch ? "automation-extensions-url-match-result-yes" : "automation-extensions-url-match-result-no"}>
+      <div
+        className={
+          result.isMatch
+            ? "automation-extensions-url-match-result-yes"
+            : "automation-extensions-url-match-result-no"
+        }
+      >
         {summary}
       </div>
       {result.ruleResults.length > 0 && (
         <ul className="automation-extensions-url-match-result-rules">
           {result.ruleResults.map((matched, index) => (
             <li key={index}>
-              {format(texts.rule, index + 1)}: {matched ? texts.testRuleMatch : texts.testRuleNoMatch}
+              {format(texts.rule, index + 1)}:{" "}
+              {matched ? texts.testRuleMatch : texts.testRuleNoMatch}
             </li>
           ))}
         </ul>
       )}
-      {result.timedOut && <div className="automation-extensions-url-match-result-no">{texts.testTimedOut}</div>}
+      {result.timedOut && (
+        <div className="automation-extensions-url-match-result-no">
+          {texts.testTimedOut}
+        </div>
+      )}
       {result.isRecognized ? (
         <dl className="automation-extensions-url-match-parts">
           <dt>{texts.testHost}</dt>
-          <dd>{result.host || none}</dd>
+          <dd>{result.host?.length ? result.host : none}</dd>
           <dt>{texts.testPath}</dt>
-          <dd>{result.path || none}</dd>
+          <dd>{result.path?.length ? result.path : none}</dd>
           <dt>{texts.testQuery}</dt>
           <dd>
             {result.queryParameters.length === 0

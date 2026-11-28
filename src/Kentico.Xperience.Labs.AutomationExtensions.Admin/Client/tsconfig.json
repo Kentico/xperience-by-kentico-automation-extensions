@@ -1,3 +1,4 @@
+// Provides recommended TypeScript configuration
 {
   "compilerOptions": {
     "target": "ES2022",
@@ -10,9 +11,8 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true,
+    "forceConsistentCasingInFileNames": false,
     "noFallthroughCasesInSwitch": true,
     "lib": ["DOM", "DOM.Iterable", "ES2022"]
-  },
-  "include": ["src"]
+  }
 }

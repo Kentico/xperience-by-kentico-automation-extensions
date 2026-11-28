@@ -6,6 +6,8 @@
 
 Extra triggers, conditions, and actions for the Xperience by Kentico **Automation Builder**, plus a *Step registry* admin page that shows which components are installed and enabled.
 
+![Step registry tab of an automation process](./images/screenshots/admin-step-registry.png)
+
 ### Triggers
 
 - **Contact date anniversary** – yearly on (or N days before) a contact date field, such as a birthday.
@@ -49,7 +51,7 @@ Most steps can be skipped per step, and actions can record their result for *Pre
 
 | Xperience Version | Library Version |
 | ----------------- | --------------- |
-| >= 31.9.3         | 1.0.0           |
+| >= 31.11.0        | 1.0.0           |
 
 ### Dependencies
 
