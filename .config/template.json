@@ -20,11 +20,6 @@
     },
     {
       "release": "v1.2.1",
-      "change": "Admin client webpack.config.js dev-certificate generation and tsconfig.json",
-      "reason": "Project serves the dev server over plain HTTP without certificates and keeps a stricter tsconfig (forceConsistentCasingInFileNames, include src)"
-    },
-    {
-      "release": "v1.2.1",
       "change": "Admin module UICategory and sample comments in AutomationExtensionsAdminModule.cs",
       "reason": "The library adds a tab to automation processes, not an application category"
     },
