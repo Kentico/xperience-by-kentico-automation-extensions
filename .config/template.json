@@ -1,7 +1,7 @@
 {
   "template": "Kentico/repo-template-xperience",
-  "version": null,
-  "commit": null,
+  "version": "v1.2.1",
+  "commit": "f919f5b2acbdcaba7f6aaa579e5125b4c1b72b90",
   "setup": {
     "family": "Labs",
     "name": "AutomationExtensions",
@@ -12,5 +12,26 @@
     "repoSlug": "xperience-by-kentico-automation-extensions",
     "author": null
   },
-  "skipped": []
+  "skipped": [
+    {
+      "release": "v1.2.1",
+      "change": "Core library project (src/Kentico.Xperience.Labs.AutomationExtensions) and its sample code, tests, and CustomTemplate admin page",
+      "reason": "This library ships .Admin and .Commerce instead; object type classes, if added, go to the .Admin project"
+    },
+    {
+      "release": "v1.2.1",
+      "change": "Admin client webpack.config.js dev-certificate generation and tsconfig.json",
+      "reason": "Project serves the dev server over plain HTTP without certificates and keeps a stricter tsconfig (forceConsistentCasingInFileNames, include src)"
+    },
+    {
+      "release": "v1.2.1",
+      "change": "Admin module UICategory and sample comments in AutomationExtensionsAdminModule.cs",
+      "reason": "The library adds a tab to automation processes, not an application category"
+    },
+    {
+      "release": "v1.2.1",
+      "change": "Live-site README screenshot capture (tests/e2e/screenshots/live-site.screenshots.ts)",
+      "reason": "The library has no live-site UI; only the Step registry admin tab is captured"
+    }
+  ]
 }
