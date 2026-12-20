@@ -30,8 +30,8 @@
     },
     {
       "release": "v2.0.0",
-      "change": "Xperience 32.0.0 update (#68): DancingGoat, Kentico NuGet and npm versions, kentico.xperience.dbmanager tool, @kentico/management-api-mcp version, README version matrix",
-      "reason": "This repository stays on Xperience 31.11.0 for now; the update-xperience skill moves it to 32 in a separate pull request"
+      "change": "Xperience 32.0.0 update (#68): library minimum raised to 32 (root Directory.Packages.props Kentico versions, admin client @kentico/* npm versions, README version matrix)",
+      "reason": "The libraries keep supporting Xperience 31.11.0: their source builds unchanged against 32. DancingGoat, the dbmanager tool, and the @kentico/management-api-mcp version moved to 32.0.2 with the update-xperience skill"
     }
   ]
 }
