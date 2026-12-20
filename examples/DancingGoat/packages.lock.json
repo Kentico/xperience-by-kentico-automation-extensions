@@ -1114,16 +1114,16 @@
       "kentico.xperience.labs.automationextensions.admin": {
         "type": "Project",
         "dependencies": {
-          "Kentico.Xperience.Admin": "[31.11.0, )",
-          "Kentico.Xperience.WebApp": "[31.11.0, )"
+          "Kentico.Xperience.Admin": "[32.0.2, )",
+          "Kentico.Xperience.WebApp": "[32.0.2, )"
         }
       },
       "kentico.xperience.labs.automationextensions.commerce": {
         "type": "Project",
         "dependencies": {
-          "Kentico.Xperience.Admin": "[31.11.0, )",
+          "Kentico.Xperience.Admin": "[32.0.2, )",
           "Kentico.Xperience.Labs.AutomationExtensions.Admin": "[1.0.0-prerelease-1, )",
-          "Kentico.Xperience.WebApp": "[31.11.0, )"
+          "Kentico.Xperience.WebApp": "[32.0.2, )"
         }
       },
       "Microsoft.Bcl.Cryptography": {
