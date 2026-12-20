@@ -89,7 +89,7 @@ The `.Admin` package contains the automation components and the admin UI client 
 
    ```json
    {
-     "AutomationExtensions": {
+     "KenticoLabsAutomationExtensions": {
        "Components": {
          "RandomSplit": true,
          "WriteToLog": true

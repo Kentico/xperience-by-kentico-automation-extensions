@@ -39,5 +39,5 @@ public class CommerceServiceRegistrationTests
 
     [Test]
     public void OrderCompleted_ConfigurationPath() =>
-        Assert.That(CommerceAutomationComponents.OrderCompleted.ConfigurationPath, Is.EqualTo("AutomationExtensions:Components:OrderCompleted"));
+        Assert.That(CommerceAutomationComponents.OrderCompleted.ConfigurationPath, Is.EqualTo("KenticoLabsAutomationExtensions:Components:OrderCompleted"));
 }

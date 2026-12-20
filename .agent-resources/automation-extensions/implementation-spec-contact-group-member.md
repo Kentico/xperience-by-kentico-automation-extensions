@@ -27,7 +27,7 @@ dropdown, batching, disabled → *Last result* text.
 - Display name "Contact in contact group (daily)". Description (one sentence): starts for contacts in the selected contact
   group, checked once per day – requires a scheduled task set up by your developers.
 
-## Configuration (`AutomationExtensions:ContactGroupMember`, class `ContactGroupMemberOptions`)
+## Configuration (`KenticoLabsAutomationExtensions:ContactGroupMember`, class `ContactGroupMemberOptions`)
 
 | Setting | Type | Default | Notes |
 | --- | --- | --- | --- |

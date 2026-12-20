@@ -128,7 +128,7 @@ public class ChatMessageSenderTests
         {
             Assert.That(result.Succeeded, Is.False);
             Assert.That(handler.Requests, Is.Empty);
-            Assert.That(result.Message, Is.EqualTo("Channel 'unknown' not configured in 'AutomationExtensions:ChatChannels:Channels' or has an invalid URL"));
+            Assert.That(result.Message, Is.EqualTo("Channel 'unknown' not configured in 'KenticoLabsAutomationExtensions:ChatChannels:Channels' or has an invalid URL"));
         });
     }
 

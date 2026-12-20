@@ -32,7 +32,7 @@ Fallback rejected for now: #17 (token design).
 - Display name "Contact inactive for N days". Description (one sentence): starts when a contact's last activity was exactly
   the selected number of days ago; requires a scheduled task configuration.
 
-## Configuration (`AutomationExtensions:ContactInactive`, class `ContactInactiveOptions`)
+## Configuration (`KenticoLabsAutomationExtensions:ContactInactive`, class `ContactInactiveOptions`)
 
 | Setting | Type | Default | Notes |
 | --- | --- | --- | --- |

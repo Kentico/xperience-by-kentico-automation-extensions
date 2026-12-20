@@ -32,7 +32,7 @@ public class RecipientListMemberOptionsTests
 
     [Test]
     public void RecipientListsConfigurationPath_PointsToSetting() =>
-        Assert.That(RecipientListMemberOptions.RECIPIENT_LISTS_CONFIGURATION_PATH, Is.EqualTo("AutomationExtensions:RecipientListMember:RecipientLists"));
+        Assert.That(RecipientListMemberOptions.RECIPIENT_LISTS_CONFIGURATION_PATH, Is.EqualTo("KenticoLabsAutomationExtensions:RecipientListMember:RecipientLists"));
 
 
     [Test]
@@ -41,9 +41,9 @@ public class RecipientListMemberOptionsTests
         var configuration = new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
-                ["AutomationExtensions:RecipientListMember:RecipientLists:0"] = "DancingGoatNewsletter",
-                ["AutomationExtensions:RecipientListMember:RecipientLists:1"] = "Events",
-                ["AutomationExtensions:RecipientListMember:BatchSize"] = "100"
+                ["KenticoLabsAutomationExtensions:RecipientListMember:RecipientLists:0"] = "DancingGoatNewsletter",
+                ["KenticoLabsAutomationExtensions:RecipientListMember:RecipientLists:1"] = "Events",
+                ["KenticoLabsAutomationExtensions:RecipientListMember:BatchSize"] = "100"
             })
             .Build();
 
@@ -61,7 +61,7 @@ public class RecipientListMemberOptionsTests
     public void Bind_SectionMissing_KeepsDefaults()
     {
         var configuration = new ConfigurationBuilder()
-            .AddInMemoryCollection(new Dictionary<string, string?> { ["AutomationExtensions:EnabledByDefault"] = "true" })
+            .AddInMemoryCollection(new Dictionary<string, string?> { ["KenticoLabsAutomationExtensions:EnabledByDefault"] = "true" })
             .Build();
 
         var options = configuration.GetSection(AutomationExtensionsOptions.SECTION_NAME).Get<AutomationExtensionsOptions>()!;

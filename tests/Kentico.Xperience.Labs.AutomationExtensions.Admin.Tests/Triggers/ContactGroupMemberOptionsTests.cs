@@ -32,7 +32,7 @@ public class ContactGroupMemberOptionsTests
 
     [Test]
     public void ContactGroupsConfigurationPath_PointsToSetting() =>
-        Assert.That(ContactGroupMemberOptions.CONTACT_GROUPS_CONFIGURATION_PATH, Is.EqualTo("AutomationExtensions:ContactGroupMember:ContactGroups"));
+        Assert.That(ContactGroupMemberOptions.CONTACT_GROUPS_CONFIGURATION_PATH, Is.EqualTo("KenticoLabsAutomationExtensions:ContactGroupMember:ContactGroups"));
 
 
     [Test]
@@ -41,9 +41,9 @@ public class ContactGroupMemberOptionsTests
         var configuration = new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
-                ["AutomationExtensions:ContactGroupMember:ContactGroups:0"] = "DancingGoat.BusinessCustomers",
-                ["AutomationExtensions:ContactGroupMember:ContactGroups:1"] = "HighIntent",
-                ["AutomationExtensions:ContactGroupMember:BatchSize"] = "100"
+                ["KenticoLabsAutomationExtensions:ContactGroupMember:ContactGroups:0"] = "DancingGoat.BusinessCustomers",
+                ["KenticoLabsAutomationExtensions:ContactGroupMember:ContactGroups:1"] = "HighIntent",
+                ["KenticoLabsAutomationExtensions:ContactGroupMember:BatchSize"] = "100"
             })
             .Build();
 
@@ -61,7 +61,7 @@ public class ContactGroupMemberOptionsTests
     public void Bind_SectionMissing_KeepsDefaults()
     {
         var configuration = new ConfigurationBuilder()
-            .AddInMemoryCollection(new Dictionary<string, string?> { ["AutomationExtensions:EnabledByDefault"] = "true" })
+            .AddInMemoryCollection(new Dictionary<string, string?> { ["KenticoLabsAutomationExtensions:EnabledByDefault"] = "true" })
             .Build();
 
         var options = configuration.GetSection(AutomationExtensionsOptions.SECTION_NAME).Get<AutomationExtensionsOptions>()!;

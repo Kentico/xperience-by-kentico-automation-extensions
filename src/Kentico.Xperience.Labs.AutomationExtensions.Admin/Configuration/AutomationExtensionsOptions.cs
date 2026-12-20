@@ -15,7 +15,7 @@ public sealed class AutomationExtensionsOptions
     /// <summary>
     /// Name of the configuration section the options are bound from.
     /// </summary>
-    public const string SECTION_NAME = "AutomationExtensions";
+    public const string SECTION_NAME = "KenticoLabsAutomationExtensions";
 
 
     /// <summary>
