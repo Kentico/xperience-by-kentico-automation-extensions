@@ -41,7 +41,7 @@ At application start, the library logs which components are enabled and warns ab
 
 ```json
 {
-  "AutomationExtensions": {
+  "KenticoLabsAutomationExtensions": {
     "EnabledByDefault": false,
     "Components": {
       "ActivityFrequency": true,
@@ -67,7 +67,7 @@ At application start, the library logs which components are enabled and warns ab
 
 ```json
 {
-  "AutomationExtensions": {
+  "KenticoLabsAutomationExtensions": {
     "EnabledByDefault": true,
     "Components": {
       "SendWebhook": false
@@ -170,7 +170,7 @@ Configuration:
 
 ```json
 {
-  "AutomationExtensions": {
+  "KenticoLabsAutomationExtensions": {
     "ContactDateAnniversary": {
       "DateFields": [ "ContactBirthday", "ContactSignupDate" ],
       "DaysBefore": [ 0, 7, 30 ],
@@ -213,13 +213,13 @@ The scheduled task fires the trigger every day for **every** current member of t
 4. Select **Enabled** and **Save**.
 
 When the component is disabled, the task does nothing and its **Last result** shows `Disabled via configuration (…)`.
-When no contact groups are configured, it shows `No contact groups configured in 'AutomationExtensions:ContactGroupMember:ContactGroups'. …`; when none of the configured groups exists, `None of the contact groups configured … exist as contact groups …`.
+When no contact groups are configured, it shows `No contact groups configured in 'KenticoLabsAutomationExtensions:ContactGroupMember:ContactGroups'. …`; when none of the configured groups exists, `None of the contact groups configured … exist as contact groups …`.
 
 Configuration:
 
 ```json
 {
-  "AutomationExtensions": {
+  "KenticoLabsAutomationExtensions": {
     "ContactGroupMember": {
       "ContactGroups": [ "HighIntent", "TrialUsers" ],
       "BatchSize": 500
@@ -284,13 +284,13 @@ The scheduled task fires the trigger every day for **every** subscribed contact 
 4. Select **Enabled** and **Save**.
 
 When the component is disabled, the task does nothing and its **Last result** shows `Disabled via configuration (…)`.
-When no recipient lists are configured, it shows `No recipient lists configured in 'AutomationExtensions:RecipientListMember:RecipientLists'. …`; when none of the configured lists exists, `None of the recipient lists configured … exist as recipient lists …`.
+When no recipient lists are configured, it shows `No recipient lists configured in 'KenticoLabsAutomationExtensions:RecipientListMember:RecipientLists'. …`; when none of the configured lists exists, `None of the recipient lists configured … exist as recipient lists …`.
 
 Configuration:
 
 ```json
 {
-  "AutomationExtensions": {
+  "KenticoLabsAutomationExtensions": {
     "RecipientListMember": {
       "RecipientLists": [ "Newsletter", "EventInvitations" ],
       "BatchSize": 500
@@ -376,7 +376,7 @@ Configuration:
 
 ```json
 {
-  "AutomationExtensions": {
+  "KenticoLabsAutomationExtensions": {
     "ContactInactive": {
       "InactiveDays": [ 30, 90, 180 ],
       "BatchSize": 500
@@ -517,7 +517,7 @@ Configuration:
 
 ```json
 {
-  "AutomationExtensions": {
+  "KenticoLabsAutomationExtensions": {
     "Webhooks": {
       "Endpoints": {
         "crm": {
@@ -577,7 +577,7 @@ Configuration:
 
 ```json
 {
-  "AutomationExtensions": {
+  "KenticoLabsAutomationExtensions": {
     "ChatChannels": {
       "AdminBaseUrl": "https://www.example.com/admin",
       "Channels": {
@@ -597,7 +597,7 @@ Configuration:
 | `Channels:<name>:DisplayName` | channel name | Name shown to marketers. |
 | `Channels:<name>:TimeoutSeconds` | `30` | Request timeout (minimum 1). |
 
-**Webhook URLs are secrets** – anyone with the URL can post to the channel. Store them in user secrets, environment variables (`AutomationExtensions__ChatChannels__Channels__SalesSlack__Url`), or a key vault, never in committed appsettings files. Keep the rest of the channel (provider, display name) in appsettings.
+**Webhook URLs are secrets** – anyone with the URL can post to the channel. Store them in user secrets, environment variables (`KenticoLabsAutomationExtensions__ChatChannels__Channels__SalesSlack__Url`), or a key vault, never in committed appsettings files. Keep the rest of the channel (provider, display name) in appsettings.
 
 Create a **Teams** webhook (Workflows; the retired Office 365 connector incoming webhooks and their MessageCard format aren't supported):
 
@@ -1015,7 +1015,7 @@ When the component is disabled globally, all contacts follow the **No** branch w
 
 ```json
 {
-  "AutomationExtensions": {
+  "KenticoLabsAutomationExtensions": {
     "EnabledByDefault": false,
     "Components": {
       "WithinTimeWindow": true

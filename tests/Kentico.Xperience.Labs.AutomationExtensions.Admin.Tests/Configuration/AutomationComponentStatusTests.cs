@@ -21,7 +21,7 @@ public class AutomationComponentStatusTests
     {
         var status = CreateStatus(new()
         {
-            ["AutomationExtensions:Components:SendWebhook"] = "true"
+            ["KenticoLabsAutomationExtensions:Components:SendWebhook"] = "true"
         });
 
         Assert.Multiple(() =>
@@ -37,8 +37,8 @@ public class AutomationComponentStatusTests
     {
         var status = CreateStatus(new()
         {
-            ["AutomationExtensions:EnabledByDefault"] = "true",
-            ["AutomationExtensions:Components:SendWebhook"] = "false"
+            ["KenticoLabsAutomationExtensions:EnabledByDefault"] = "true",
+            ["KenticoLabsAutomationExtensions:Components:SendWebhook"] = "false"
         });
 
         Assert.Multiple(() =>
@@ -54,7 +54,7 @@ public class AutomationComponentStatusTests
     {
         var status = CreateStatus(new()
         {
-            ["AutomationExtensions:Components:sendwebhook"] = "true"
+            ["KenticoLabsAutomationExtensions:Components:sendwebhook"] = "true"
         });
 
         Assert.That(status.IsEnabled(AutomationComponentCatalog.SendWebhook), Is.True);

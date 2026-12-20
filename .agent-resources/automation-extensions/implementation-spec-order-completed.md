@@ -40,7 +40,7 @@ resolver are **out of scope**.
 Admin can't reference Commerce. Add DI registration of extra descriptors:
 `services.AddAutomationComponent(AutomationComponentDescriptor)` (dedupe by name). Startup status logger and step
 registry use `AutomationComponentCatalog.All` + registered extras. Enable/disable unchanged
-(`AutomationExtensions:Components:OrderCompleted`).
+(`KenticoLabsAutomationExtensions:Components:OrderCompleted`).
 
 ## Trigger
 

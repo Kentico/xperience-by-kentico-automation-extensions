@@ -44,7 +44,7 @@ public class RecipientListMemberTaskTests
         string? message = await Execute(options);
 
         Assert.That(message,
-            Is.EqualTo("No recipient lists configured in 'AutomationExtensions:RecipientListMember:RecipientLists'. No triggers fired."));
+            Is.EqualTo("No recipient lists configured in 'KenticoLabsAutomationExtensions:RecipientListMember:RecipientLists'. No triggers fired."));
     }
 
 
@@ -59,7 +59,7 @@ public class RecipientListMemberTaskTests
 
         string? message = await Execute(options, [new(2, "Customers", "Customers", ContactGroupCandidateKind.ContactGroup)]);
 
-        Assert.That(message, Does.StartWith("None of the recipient lists configured in 'AutomationExtensions:RecipientListMember:RecipientLists' exist"));
+        Assert.That(message, Does.StartWith("None of the recipient lists configured in 'KenticoLabsAutomationExtensions:RecipientListMember:RecipientLists' exist"));
     }
 
 

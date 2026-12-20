@@ -31,7 +31,7 @@ static contact groups (`ContactGroupIsRecipientList`), excluded by #1. Same patt
   same as the other 4 triggers. Description (one sentence): starts for contacts subscribed to the selected recipient list,
   checked once per day – requires a scheduled task set up by your developers.
 
-## Configuration (`AutomationExtensions:RecipientListMember`, class `RecipientListMemberOptions`)
+## Configuration (`KenticoLabsAutomationExtensions:RecipientListMember`, class `RecipientListMemberOptions`)
 
 | Setting | Type | Default | Notes |
 | --- | --- | --- | --- |

@@ -99,7 +99,7 @@ Key rules:
 
 ```json
 {
-  "AutomationExtensions": {
+  "KenticoLabsAutomationExtensions": {
     "EnabledByDefault": false,
     "Components": {
       "Labs.AutomationExtensions.Action.SendWebhook": { "Enabled": true },
@@ -215,7 +215,7 @@ Source: [Scheduled tasks](https://docs.kentico.com/documentation/developers-and-
 ### 4.1 Decisions
 
 1. **One task per trigger** (not one shared task). Own schedule, own enable toggle, own *Last result*; matches per-component appsettings enablement.
-2. **Tie into appsettings enablement.** If the trigger component is disabled, task returns early with result text like `Disabled via appsettings (AutomationExtensions:Components:<id>:Enabled)`. Visible in *Last result* column = free admin visibility.
+2. **Tie into appsettings enablement.** If the trigger component is disabled, task returns early with result text like `Disabled via appsettings (KenticoLabsAutomationExtensions:Components:<id>:Enabled)`. Visible in *Last result* column = free admin visibility.
 3. **Task configuration setup: documentation only** (Usage Guide: create configuration, pick implementation, set daily schedule, enable). No auto-creation, no CI/CD-shipped config for now.
 4. **Duplicate firing / state:**
    - #2 date anniversary – no state needed (date match is naturally once per period).
@@ -460,7 +460,7 @@ installed 31.9.1 DLL inspection verified the real APIs (citations in the spec).
 **User-supplied running-app evidence (2026-10-04; original table UI):** DancingGoat *Sample requests*
 shows Step registry after Contacts, with the clipboard-checklist icon, localized callouts,
 column headings, and eight registration rows. Random split displays Disabled / Not set /
-Default: `AutomationExtensions:EnabledByDefault`; explicitly enabled library components
+Default: `KenticoLabsAutomationExtensions:EnabledByDefault`; explicitly enabled library components
 and Not managed DancingGoat registrations display correctly. Screenshot confirms
 rendering and live store integration, not interactive search/paging or automation execution.
 Existing anniversary/Random split work preserved; no commit.
@@ -676,7 +676,7 @@ No spec (follow-up of slice 11 revision 1 and slice 12 blocker). User decisions:
 
 Spec: `implementation-spec-post-chat-message.md`. Action `Labs.AutomationExtensions.PostChatMessage` (`Actions/PostChatMessage/`). No new NuGet packages (`IHttpClientFactory`, `System.Text.Json`).
 
-- Config `AutomationExtensions:ChatChannels`: `AdminBaseUrl`, `Channels` (name → `Provider` Teams/Slack, https `Url` (secret), `DisplayName`, `TimeoutSeconds`).
+- Config `KenticoLabsAutomationExtensions:ChatChannels`: `AdminBaseUrl`, `Channels` (name → `Provider` Teams/Slack, https `Url` (secret), `DisplayName`, `TimeoutSeconds`).
 - Properties: channel, title, message (#17 tokens via shared `ContactFieldTokenValues.Create`), contact details (PII, off), admin link, record result (step result source `PostChatMessage`, for #12).
 - Teams: Workflows webhook, `type: message` + Adaptive Card attachment (`contentUrl: null`), `\n` doubled. Legacy connectors not supported (retired). Slack: incoming webhook, mrkdwn escaped, admin link as text link (link buttons need interaction acknowledgement). Limits: header 150, text 3000, 10 fields.
 - Single attempt, 2xx = success, Slack error body appended (≤ 200 chars), URL never logged. Log events 41120–41123.

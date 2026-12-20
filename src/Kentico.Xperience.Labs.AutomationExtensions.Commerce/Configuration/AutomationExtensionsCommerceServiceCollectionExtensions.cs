@@ -13,7 +13,7 @@ public static class AutomationExtensionsCommerceServiceCollectionExtensions
     /// <summary>
     /// Adds services of the commerce automation components (e.g. <see cref="IOrderCompletedTriggerDispatcher"/>).
     /// Call after <c>AddAutomationExtensions</c>, which binds the shared configuration. Components are disabled unless
-    /// enabled in configuration (<c>AutomationExtensions:Components:OrderCompleted</c>).
+    /// enabled in configuration (<c>KenticoLabsAutomationExtensions:Components:OrderCompleted</c>).
     /// </summary>
     public static IServiceCollection AddAutomationExtensionsCommerce(this IServiceCollection services)
     {

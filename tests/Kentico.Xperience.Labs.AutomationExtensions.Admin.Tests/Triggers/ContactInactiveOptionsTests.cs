@@ -45,9 +45,9 @@ public class ContactInactiveOptionsTests
         var configuration = new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
-                ["AutomationExtensions:ContactInactive:InactiveDays:0"] = "30",
-                ["AutomationExtensions:ContactInactive:InactiveDays:1"] = "7",
-                ["AutomationExtensions:ContactInactive:BatchSize"] = "100"
+                ["KenticoLabsAutomationExtensions:ContactInactive:InactiveDays:0"] = "30",
+                ["KenticoLabsAutomationExtensions:ContactInactive:InactiveDays:1"] = "7",
+                ["KenticoLabsAutomationExtensions:ContactInactive:BatchSize"] = "100"
             })
             .Build();
 
@@ -65,7 +65,7 @@ public class ContactInactiveOptionsTests
     public void Bind_SectionMissing_KeepsDefaults()
     {
         var configuration = new ConfigurationBuilder()
-            .AddInMemoryCollection(new Dictionary<string, string?> { ["AutomationExtensions:EnabledByDefault"] = "true" })
+            .AddInMemoryCollection(new Dictionary<string, string?> { ["KenticoLabsAutomationExtensions:EnabledByDefault"] = "true" })
             .Build();
 
         var options = configuration.GetSection(AutomationExtensionsOptions.SECTION_NAME).Get<AutomationExtensionsOptions>()!;

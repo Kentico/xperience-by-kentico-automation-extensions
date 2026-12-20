@@ -42,7 +42,7 @@ public class ContactGroupMemberTaskTests
         string? message = await Execute(options);
 
         Assert.That(message,
-            Is.EqualTo("No contact groups configured in 'AutomationExtensions:ContactGroupMember:ContactGroups'. No triggers fired."));
+            Is.EqualTo("No contact groups configured in 'KenticoLabsAutomationExtensions:ContactGroupMember:ContactGroups'. No triggers fired."));
     }
 
 
@@ -57,7 +57,7 @@ public class ContactGroupMemberTaskTests
 
         string? message = await Execute(options, [new(2, "Newsletter", "Newsletter", ContactGroupCandidateKind.RecipientList)]);
 
-        Assert.That(message, Does.StartWith("None of the contact groups configured in 'AutomationExtensions:ContactGroupMember:ContactGroups' exist"));
+        Assert.That(message, Does.StartWith("None of the contact groups configured in 'KenticoLabsAutomationExtensions:ContactGroupMember:ContactGroups' exist"));
     }
 
 

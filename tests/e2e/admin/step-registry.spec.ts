@@ -22,7 +22,7 @@ test.describe("automation Step registry tab", () => {
     const registry = new StepRegistryPage(page);
     await registry.gotoViaNavigation();
 
-    // Library component: managed by AutomationExtensions configuration
+    // Library component: managed by KenticoLabsAutomationExtensions configuration
     const writeToLog = registry.row("Labs.AutomationExtensions.WriteToLog");
     await expect(writeToLog).toHaveCount(1);
     await expect(registry.cell(writeToLog, "Name")).toHaveText("Write to log");

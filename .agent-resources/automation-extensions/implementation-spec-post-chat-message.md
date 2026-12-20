@@ -29,7 +29,7 @@ If implementation turns out to need a package, **stop and report** – do not ad
 New `AutomationExtensionsOptions.ChatChannels` (`ChatChannelOptions`), same shape idea as `Webhooks`:
 
 ```json
-"AutomationExtensions": {
+"KenticoLabsAutomationExtensions": {
   "ChatChannels": {
     "AdminBaseUrl": "https://localhost:5001/admin",
     "Channels": {
@@ -85,7 +85,7 @@ Same order as `SendWebhookAction`:
 3. Load contact, trigger identifier, trigger data (as #17 does for tokens).
 4. Resolve title/message tokens; build `ChatMessage`.
 5. `IChatMessageSender.Send(channelName, message, ct)` → `ChatSendResult(Succeeded, Message, Exception?)`:
-   - unknown channel / invalid URL → failure "Channel '<name>' not configured in 'AutomationExtensions:ChatChannels:Channels' or has an invalid URL".
+   - unknown channel / invalid URL → failure "Channel '<name>' not configured in 'KenticoLabsAutomationExtensions:ChatChannels:Channels' or has an invalid URL".
    - POST JSON, UTF-8, timeout via linked CTS (copy `WebhookSender`), single attempt, no retry. 2xx = success (Teams Workflows typically 202, Slack 200 `ok`). Non-2xx → failure `HTTP <code>`; Slack error body (short text like `invalid_payload`) appended to the message, max 200 chars.
    - `HttpRequestException` → failure "Request failed"; timeout → failure "Timed out after N s"; real cancellation propagates.
    - Never log the webhook URL (secret).

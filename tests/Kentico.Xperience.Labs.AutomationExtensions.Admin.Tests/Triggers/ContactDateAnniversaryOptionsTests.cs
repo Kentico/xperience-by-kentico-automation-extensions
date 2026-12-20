@@ -44,8 +44,8 @@ public class ContactDateAnniversaryOptionsTests
         var configuration = new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
-                ["AutomationExtensions:ContactDateAnniversary:DateFields:0"] = "SignupDate",
-                ["AutomationExtensions:ContactDateAnniversary:DaysBefore:0"] = "7"
+                ["KenticoLabsAutomationExtensions:ContactDateAnniversary:DateFields:0"] = "SignupDate",
+                ["KenticoLabsAutomationExtensions:ContactDateAnniversary:DaysBefore:0"] = "7"
             })
             .Build();
 

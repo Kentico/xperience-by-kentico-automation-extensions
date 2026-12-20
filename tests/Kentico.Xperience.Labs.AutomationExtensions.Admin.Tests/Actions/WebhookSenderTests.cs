@@ -58,7 +58,7 @@ public class WebhookSenderTests
         {
             Assert.That(result.Succeeded, Is.False);
             Assert.That(handler.Requests, Is.Empty);
-            Assert.That(result.Message, Does.Contain("unknown").And.Contain("AutomationExtensions:Webhooks:Endpoints"));
+            Assert.That(result.Message, Does.Contain("unknown").And.Contain("KenticoLabsAutomationExtensions:Webhooks:Endpoints"));
         });
     }
 
