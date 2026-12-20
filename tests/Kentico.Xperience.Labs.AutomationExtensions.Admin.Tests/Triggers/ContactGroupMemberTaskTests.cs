@@ -1,6 +1,5 @@
 using System.Reflection;
 
-using CMS.ContactManagement;
 using CMS.DataEngine;
 using CMS.Scheduler;
 
@@ -62,7 +61,7 @@ public class ContactGroupMemberTaskTests
 
 
     [Test]
-    public void SelectContactIds_FiltersGroupAndContactMembersWithParameterizedKeysetPaging()
+    public void SelectContactIds_FiltersGroupWithParameterizedKeysetPaging()
     {
         var query = ContactGroupMemberTask.SelectContactIds(new DataQuery(), 7, 1234, 500);
 
@@ -70,18 +69,13 @@ public class ContactGroupMemberTaskTests
         {
             Assert.That(query.SelectColumnsList.ToString(), Is.EqualTo("[ContactGroupMemberRelatedID]"));
             Assert.That(query.WhereCondition, Does.Contain("[ContactGroupMemberContactGroupID] = @")
-                .And.Contain("[ContactGroupMemberType] = @")
                 .And.Contain("[ContactGroupMemberRelatedID] > @"));
             Assert.That(query.OrderByColumns, Is.EqualTo("ContactGroupMemberRelatedID"));
             Assert.That(query.TopNRecords, Is.EqualTo(500));
             Assert.That(query.Parameters.Select(parameter => parameter.Value),
-                Is.SupersetOf(new object[] { 7, (int)ContactGroupMemberTypeEnum.Contact, 1234 }));
+                Is.SupersetOf(new object[] { 7, 1234 }));
         });
     }
-
-
-    [Test]
-    public void ContactMemberType_IsZero() => Assert.That((int)ContactGroupMemberTypeEnum.Contact, Is.Zero);
 
 
     private static async Task<string?> Execute(AutomationExtensionsOptions options, IEnumerable<ContactGroupCandidate>? candidates = null)

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import type { FormComponentProps } from "@kentico/xperience-admin-base";
 import { useGlobalization } from "@kentico/xperience-admin-base";
 import {

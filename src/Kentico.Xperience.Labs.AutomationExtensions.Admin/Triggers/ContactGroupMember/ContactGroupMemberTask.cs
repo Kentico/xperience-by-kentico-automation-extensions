@@ -100,7 +100,7 @@ internal sealed class ContactGroupMemberTask(
 
 
     /// <summary>
-    /// Selects one batch of contact member IDs of the group, ordered by contact ID after <paramref name="lastContactId"/>
+    /// Selects one batch of contact member IDs of the group (since Xperience 32 every member is a contact), ordered by contact ID after <paramref name="lastContactId"/>
     /// (keyset paging). All values are query parameters. Generic so the shape can be tested on a plain <see cref="DataQuery"/>
     /// (creating an <see cref="ObjectQuery{TObject}"/> of members needs a database).
     /// </summary>
@@ -108,7 +108,6 @@ internal sealed class ContactGroupMemberTask(
         where TQuery : DataQueryBase<TQuery>, new() => query
         .Columns(nameof(ContactGroupMemberInfo.ContactGroupMemberRelatedID))
         .WhereEquals(nameof(ContactGroupMemberInfo.ContactGroupMemberContactGroupID), contactGroupId)
-        .WhereEquals(nameof(ContactGroupMemberInfo.ContactGroupMemberType), (int)ContactGroupMemberTypeEnum.Contact)
         .WhereGreaterThan(nameof(ContactGroupMemberInfo.ContactGroupMemberRelatedID), lastContactId)
         .OrderBy(nameof(ContactGroupMemberInfo.ContactGroupMemberRelatedID))
         .TopN(batchSize);

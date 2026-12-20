@@ -27,11 +27,6 @@
       "release": "v1.2.1",
       "change": "Live-site README screenshot capture (tests/e2e/screenshots/live-site.screenshots.ts)",
       "reason": "The library has no live-site UI; only the Step registry admin tab is captured"
-    },
-    {
-      "release": "v2.0.0",
-      "change": "Xperience 32.0.0 update (#68): DancingGoat, Kentico NuGet and npm versions, kentico.xperience.dbmanager tool, @kentico/management-api-mcp version, README version matrix",
-      "reason": "This repository stays on Xperience 31.11.0 for now; the update-xperience skill moves it to 32 in a separate pull request"
     }
   ]
 }

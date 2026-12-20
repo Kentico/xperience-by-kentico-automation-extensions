@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import type { KeyboardEvent } from "react";
 import type { FormComponentProps } from "@kentico/xperience-admin-base";
 import { useFormComponentCommandProvider } from "@kentico/xperience-admin-base";
 import {
@@ -347,7 +348,7 @@ export const UrlMatchFormComponent = (props: UrlMatchFormComponentProps) => {
                 }}
                 // admin-components' Input exposes no onKeyDown
                 // eslint-disable-next-line @typescript-eslint/no-deprecated
-                onKeyPress={(event: React.KeyboardEvent<HTMLInputElement>) => {
+                onKeyPress={(event: KeyboardEvent<HTMLInputElement>) => {
                   if (event.key === "Enter") {
                     event.preventDefault();
                     void runTest();

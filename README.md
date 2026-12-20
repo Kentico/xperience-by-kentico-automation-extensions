@@ -52,7 +52,7 @@ Most steps can be skipped per step, and actions can record their result for *Pre
 
 | Xperience Version | Library Version |
 | ----------------- | --------------- |
-| >= 31.11.0        | 1.0.0           |
+| >= 32.0.2         | 1.0.0           |
 
 ### Dependencies
 
